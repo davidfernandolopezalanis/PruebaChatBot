@@ -73,7 +73,7 @@ const chatFlow = {
       },
       {
         label: "Plástico (Suave/Duro) / Vidrio / Madera",
-        next: "lineaPlasticoSCA"
+        next: "SCAPlastico01"
       },
       {
         label: "Otros cuerpos extraños (cabello/plagas/pelusa/sangre)",
