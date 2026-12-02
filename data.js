@@ -38,12 +38,8 @@ const chatFlow = {
         next: "MTMMetal1"
       },
       {
-        label: "Plástico Suave/Duro",
-        next: "turnoPlasticoMTM"
-      },
-      {
-        label: "Vidrio o Madera",
-        next: ""
+        label: "Plástico (Suave/Duro)/ Vidrio/ Madera",
+        next: "MTMPlasticos"
       },
       {
         label: "Otros Cuerpos Extraños (cabello, plagas, pelusa, etc.)",
@@ -698,7 +694,53 @@ const chatFlow = {
   //====================================================
   //                PREGUNTAS PLASTICO MTM
   //====================================================
-
+ MTMPlasticos: {
+  id: "",
+  question: "¿De qué material es el objeto encontrado?",
+  options :[
+    {
+      label: "Vidrio",
+      next: "MTMVidrio",
+    },
+    {
+      label: "Madera",
+      next: "MTMMadera"
+    },
+    {
+      label: "Plastico",
+      next: "MTMPlastico"
+    }
+  ]
+ },
+ MTMPlastico: {
+  id:"",
+  question: "¿Dónde fue encontrado el objeto?",
+  options :[
+    {
+      label: "En producto/tanques/OPRP/PCC",
+      next: "" 
+    },
+    {
+      label: "En pasillos o áreas de tránsito cercanas a la línea",
+      next: "",
+    },
+    {
+      label: "En molde con desgaste (le falta un pedazo)",
+      next: "",
+    }
+  ]
+ },
+ MTMVidrio: {
+  id: "",
+  question: "¿?",
+  options: [
+    {
+      label: "",
+      next: ""
+    }
+  ]
+ },
+ MTMMadera: {},
   //====================================================
   //                PREGUNTAS VIDRIO/PLASTICO/MADERA TOT
   //====================================================
