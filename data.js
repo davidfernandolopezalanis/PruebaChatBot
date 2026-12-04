@@ -77,7 +77,7 @@ const chatFlow = {
       },
       {
         label: "Ingreso de Agua",
-        next: "lineaAguaSCA"
+        next: "SCAAgua1"
       },
       {
         label: "Químico (lubricantes, pintura, sanitizantes, alérgenos)",
@@ -700,11 +700,11 @@ const chatFlow = {
   options :[
     {
       label: "Vidrio",
-      next: "MTMVidrio",
+      next: "MTMVidrioMadera",
     },
     {
       label: "Madera",
-      next: "MTMMadera"
+      next: "MTMVidrioMadera"
     },
     {
       label: "Plastico",
@@ -730,17 +730,37 @@ const chatFlow = {
     }
   ]
  },
- MTMVidrio: {
+ MTMVidrio1: {
   id: "",
-  question: "¿?",
+  question: "¿Dónde fue encontrado el objeto?",
   options: [
     {
-      label: "",
-      next: ""
+      label: "En producto/tanques/OPRP/PCC",
+      next: "RespuestaMTMVidrio1"
+    },
+    {
+      label: "En pasillos o áreas de tránsito cercanas a la línea",
+      next: "RespuestaMTMVidrio2"
+    },
+  ]
+ },
+ MTMMadera1: {
+  id: "",
+  question: "Dónde fue encontrado el objeto",
+  options: [
+    {
+      label: "En producto/tanques/OPRP/PCC",
+      next: "RespuestaMTMMadera1"
+    },
+    {
+      label: "En pasillos o áreas de tránsito cercanas a la línea",
+      next: "RespuestaMTMMadera1"
     }
   ]
  },
- MTMMadera: {},
+ RespuestaMTMVidrio1: {
+  
+ },
   //====================================================
   //                PREGUNTAS VIDRIO/PLASTICO/MADERA TOT
   //====================================================
