@@ -73,7 +73,7 @@ const chatFlow = {
       },
       {
         label: "Otros cuerpos extraños (cabello/plagas/pelusa/sangre)",
-        next: ""
+        next: "SCAOtros1"
       },
       {
         label: "Ingreso de Agua",
@@ -81,11 +81,11 @@ const chatFlow = {
       },
       {
         label: "Químico (lubricantes, pintura, sanitizantes, alérgenos)",
-        next: "lineaQuimicoSCA"
+        next: "SCAQuimicos"
       },
       {
         label: "Incidentes de Calidad",
-        next: "lineaQFSIncidenteSCA"
+        next: "SCAQFSIncidente1"
       }
     ]
   },
@@ -875,7 +875,29 @@ const chatFlow = {
   //====================================================
   //                PREGUNTAS OTROS SCA
   //====================================================
-
+  SCAOtros1: {
+    id: "",
+    question: "¿La materia extraña tuvo contacto directo con el producto, ingredientes, material de empaque o superficies de Zona 1?",
+    options: [
+      {
+        label: "SÍ, contacto directo Zona 1/Zona 2",
+        next: "RespuestaSCAOtros1"
+      },
+      {
+        label: "NO, es en Zona 3/Zona 4",
+        next: "RespuestaSCAOtros2"
+      }
+    ]
+  },
+  RespuestaSCAOtros1: {
+    response: "**¡PARO DE LÍNEA INMEDIATO!** \n 1. **Escalar inmediatamente el evento.** \n Notificar  al responsable de Operaciones/VSL y a Calidad/Q&FS. Incluir Mantenimiento cuando la fuente pueda estar asociada con equipo, daño, desgaste o integridad de una medida de control. \n 2. **Detener, identeificar y segregar el producto potencialmente afectado.** \n El alcance debe establecerse desde el **último monitoreo/control conforme aplicable**, considerando el punto de introdcucción del contaminante y el flujo del proceso. \n 3. **Preservar el hallazgo y evaluar su fuente antes de desecharlo**, cuando sea posible hacerlo de forma segura, para soportar la investigación. \n 4. **Investigar la fuente y determinar el alcance real del evento.** \n i. **Cabello:** revisar el punto de manipulación, exposición de producto y cumplimiento de GMP/GHP y controles de indumentaria. \n ii. **Pelusa/hilo:** insepccionar uniforma, EPP, materiales, utensilios y cualquier elemento fibroso cercano. \n iii. **Uña:** tratarla como materia extraña proveniente de manipulación y evaluar exposición y alcance en producto. \n iv. **Plaga/insecto:** considerar que insectos y partes de insectos están reconocidos como peligros físicos de baja severidad en la tabla de ejemplos HACCP, pero el hecho de que el ejemplo esté clasificado como 'Low' **no significa automáticamente que el incidente particular sa de bajo riesgo.** Debe evaluarse el contexto del evento. \n v. **Sangre:** tratarla principalmente como una **contaminación biológica/fluido corporal**, no simplemente como 'otro cuerpo extraño'. Retirar a la persona de la actividad que pueda exponer producto y mantener bajo control cualquier producto o superficie potencialmente afectada hasta completar la evaluación de Q&FS. \n 5. **Evaluar todas las áreas, producto, materias primas, empaque y superficies potencialmente afectadas.** No limitar la investigación solamente al punto deonde se observó el hallazgo. El HACCP debe considerar dónde un peligro puede introducirse, permanecer o controlarse dentro del proceso. \n 6. **Retirar el contaminante y corregir/eliminar la fuente identificada.** Si el origen involucra equipo o una medida de control dañada, reparar/cambiar el componente antes de regresar el equipo/proceso a producción. \n 8. **Inspeccionar/verificar el área posteriro a la corrección y limpieza antes del reinicio.** \n 9. **Generar NCMGT y/o PRIMP según aplique al evento y su evaluación.** \n 10. **El producto involucrado permanece segregado hasta que Q&FS/HACCP determine su disposición.** No asumir que limpiar la zona libera automáticamente el producto. La decisión debe considerar el resultado de la investigación y el análisis de riesgo. \n 11. **Autorizar el reinicio solamente cuando se haya confirmado que:** \n i. La fuente fue identificada o el riesgo quedó controlado; \n ii. El contaminante y residuos fueron retirados; \n iii. La limpieza/sanitización requerida fue completada; \n iv. Equipos y controles aplicables están íntegros/operativos; \n v. El área está en condición aceptable para producción; \n vi. Producto potencialmente afectado permanece identificado y bajo control.",
+    image: "paro-linea.webp",
+    final:  true  
+  },
+  RespuestaSCAOtros2: {
+    response: "1. **Detener temporalmente la operación** en el punto afectado y evitar que continúe el flujo de producto por el área involucrada. No continuar únicamente porque visualmente no se observe contaminación en el producto. \n 2. **Notificar inmediatamente** al Supervisor de Producción y a Calidad/Q&FS. Cuando aplique una evidencia de plaga, notificar también al responsable interno del programa de control de plagas. \n 3. **Proteger y controlar el producto y los materiales expuestos:** \n i. Evitar que el producto potencialmente afectado se mezcle con productos conforme. \n ii. Identificar y segregar el producto elaborado desde el último punto conocido como aceptable. \n iii. Considerar producto, reproceso, ingredientes, amteriales de empaque y superficies de contacto ubicados dentro del posible alcance. \n iv. No liberar, reprocesar ni disponer del producto hasta recibir la decisión de Calidad. \n 4. **Documentar el hallazgo antes de retirar la evidencia**, cuando sea posible: \n i. Tomar fotografía. \n ii. Registrar fecha, hora, línea, equipo y ubicación exacta. \n iii. Describir el contaminante, cantidad, condición y tamaño aproximado. \n iv. Identificar lote, producto y periodo potencialmente involucrado. \n v. Preservar el contaminante en un recipiente o bolsa identificada, cuando sea seguro hacerlo. \n vi. Evitar manipular directamente sangre, insectos o material potencialmente biológico. 5. **Evaluar la afectación con Calidad/Q&FS**, considerando: \n i. Si el producto estaa expuesto. \n ii. Si existía contacto directo o posibilidad de caída sobre el producto. \n iii. Distancia respecto del producto y las superficies de contacto. \n iv. Posible dispersión por aire, movimiento, bandas, utensilios o intervención del personal. \n v. Tiempo probable de exposición. \n vi. Producto elaborado desde la última inspección o condición satisfactoria. \n vii. Posibilidad de recuperación completa del contaminante. \n viii. Necesidad de activar producto no conforme, reporte de contaminación o NCMGT/PRIMP. \n 6. **Retirar el contaminante de manera controlada** y ejecutar limpieza o sanitización conforme al procedimiento aplicable. La limpieza debe abarcar: \n i. Punto donde se encontró el contaminante. \n ii. Superficies de contacto potencialmente expuestas. \n iii. Utensilios y equipos relacionados. \n iv. Áreas con posibilidad de dispersión. \n v. Cambio de utensilios de limpieza cuando exista sangre o contaminación biológica. \n 7. **Investigar y corregir la fuente**, según el tipo de hallazgo: \n i.**Cabello:** verificar el cumplimiento de BPM y la colocación correcta de la protección para el cabello. Confrimar que el cabello esté completamente contenido y que el elemento de protección aplicable se encuentre íntegro y correctamente colocado. Corregir la condición antes de que la persona regrese a la operación. \n ii. **Pelusa o hilo:** inspeccionar unifrome, escafandra, guantes, mangas, cofias, trapos, materiales de limpieza, cubiertas y otros elementos textiles. Retirar y sustituir inmediatamente cualquier elemento deteriorado o que desprenda fibras. \n iii. **Uña:** verificar el cumplimiento de BPM de higiene personal. Las manos deben estar limpias y las uñas cortas, sin esmalte, uñas postizas ni elementos desprendibles. Evaluar si existe una uña faltante o dañada y si puede recuperarse completamente. Si no se recupera, ampliar la evaluación del producto potencialmente afectado. \n iv. **Plaga o insecto:** no retirar ni destruir inmediatamente la evidencia si se puede conservarse de manera segura. Tomar fotografía, capturar o preservar el espécimen cuando corresponda y notificar a Calidad y al responsable de plagas. Inspeccionar producto, equipos, materias primas y área circundante para determinar si se trata de un hallazgo aislado o evidencia de actividad. \n Nota: la aplicación de plaguicidas solamente debe realizarse por personal autorizado, de acuerdo con el programa aprobado y después de proteger o retirar producto, ingredientes y materiales expuestos. \n v. **Sangre:** detener inmediatamente la actividad de la persona lesionada. La persona debe retirarse del área y acudir al servicio médico. Aislar el área, controlar todo producto, material y superficie potencialmente expuestos y efectuar limpieza y sanitización mediante personal autorizado y utensilios designados. El producto con contacto directo o razonable posibilidad de contacto con sangre **no debe reincorporarse al proceso**. La persona solamente podrá regresar cuando la herida esté controlada y protegida correctamente, conforme a la evaluación médica y las BPM aplicables. \n 8. **Eliminar las condiciones que favorezcan plagas o contaminación cruzada**, retirando papeles, cartón, plásticos, residuos, trapos sucios, producto derramado y cualquier material innecesario. Colocarlos en los contenedores correspondientes y apicar la práctica 'Clean as you go/ Mantén limpio a tu paso'. \n 9. **Inspeccionar el área después de la limpieza y corrección**, verificando:\n i. Ausencia del contaminante y de residuos relacionados. \n ii. Limpieza y, cuando aplique, sanitizaicón satisfactoria. \n iii. Integridad del unifrome, EPP, utensilios o equipos involucrados. \n iv. Correción de la fuente. \n v. Control e identificación del producto involucrado. \n 10. **Documentar el evento y las acciones tomadas** en los registros aplicables. El registro debe incluir como mínimo: \n i. Descripción del hallazgo. \n ii. Ubicación y hora. \n iii. Producto y lotes potencialmente afectados. \n iv. Alcance de la retención. \n v. Evidencia fotográfica. \n vi. Fuente identificada o hipótesis pendiente. \n vii. Limpieza/sanitización ejecutada. \n viii. Evaluación y disposició  de Calidad. \n ix. Acción correctiva implementada. \n 11. **Continuar la operación únicamente después de que:** \n i. La fuente haya sido elimindad o controlada. \n ii. La limpieza/sanitización haya finalizado. \n iii. El área y las superficies hayan sido inspeccionadas. \n iv. El producto potencialmente afectado esté identificado y controlado. \n v. Calidad/Q&FS haya emitido la disposición correspondiente. \n vi. Se haya autorizado el reinicio de la operación. \n ------------------------------------- \n  **REFERENCIAS:** **FORM-37750** Análisis del Proceso Skwinkles L1 Rev 09 | **FORM-37760** Análisis de Proceso Hubba Bubba Rev 09 | **FORM-37757** Análisis de Riesgo Gusano Rev 09 | **FORM-37753** Análisis de Proceso Skwinkles L3 Rev 10 | **FORM-37754** Análisis de Proceso Muecas 8 y 9 Rev 11 | **FORM-37755** Análisis de Proceso Panzón Rev 08 | **FORM-37761** Análisis de Proceso Pellet Rev 09 | **FORM-37759** Análisis de Proceso Polvos Rev 09 | **FORM-37751** Análisis de Proceso Skwinkles L2 Rev 07 | **FORM-55791** Análisis de Procesos Skwinkles Premezclas Rev 04 | HACCP-based Food Safety Management Programme Standard",
+    final: true
+  },
   //====================================================
   //                PREGUNTAS OTROS TE
   //====================================================
@@ -970,7 +992,29 @@ const chatFlow = {
   //====================================================
   //                PREGUNTAS QUIMICO SCA
   //====================================================
-
+  SCAQuimicos: {
+    id:"",
+    question: "¿El químico o alérgeno tuvo contacto directo con el producto, ingredientes, material de empaque o superficies de Zona 1?",
+    options: [
+      {
+        label: "SÍ, contacto directo o derrame e Zona 1/Zona 1",
+        next: "RespuestaSCAQuimicos1"
+      },
+      {
+        label: "NO, pero es un derrame en Zona 3/Zona 4",
+        next: "RespuestaSCAQuimicos2"
+      }
+    ]
+  },
+  RespuestaSCAQuimicos1: {
+    response: "**PARO DE LÍNEA INMEDIATO** \n \n **Debes hacer lo siguiente:** \n \n 1. **Detener** la línea inmediatamente. \n **Notificar** del evento a tu supervisor/QVS/Q&FS Manager \n 3. **Segregar** el producto de acuerdo con el last good check (último control conforme). \n 4. **Delimitar y restringir** el área afectada para evitar que personas, equipos o materiales propaguen el químico hacia otras zonas. \n 5. **Identificar** el químico o alérgeno y determinar el alcance del evento, considerando como mínimo: \n -Químico o alérgeno involucrado; \n -Origen del derrame; \n -Área y equipos afectados; \n -Producto, ingrediente o empaque potencialmente involucrado; \n -Superficies que pudieron tener contacto; \n \n 6. **Limpiar** la zona afectada. \n 7. **Desechar** inmediatamente los materiales y utensilios de limpieza utilziados en el derrame. \n 8. **Solicitar* un hisopado de zona en limpio con le KIT correspondiente al alérgeno. \n 9. **Levantar** el aviso/Anormalidad a Mantenimiento cuando el origen corresponda a instalaciones o servicios y realizar las acciones necesarias para eliminar la fuente. \n 10. **Lanzar** NCMGT \n 11. **Esperar** señal de arranque. \n --------------------------------- \n **REFERENCIAS:** **FORM-37750** Análisis del Proceso Skwinkles L1 Rev 09 | **FORM-37760** Análisis de Proceso Hubba Bubba Rev 09 | **FORM-37757** Análisis de Riesgo Gusano Rev 09 | **FORM-37753** Análisis de Proceso Skwinkles L3 Rev 10 | **FORM-37754** Análisis de Proceso Muecas 8 y 9 Rev 11 | **FORM-37755** Análisis de Proceso Panzón Rev 08 | **FORM-37761** Análisis de Proceso Pellet Rev 09 | **FORM-37759** Análisis de Proceso Polvos Rev 09 | **FORM-37751** Análisis de Proceso Skwinkles L2 Rev 07 | **FORM-55791** Análisis de Procesos Skwinkles Premezclas Rev 04 | HACCP-based Food Safety Management Programme Standard",
+    image: "paro-linea.webp",
+    final: true
+  },
+  RespuestaSCAQuimicos2: {
+    response: "**Debes hacer lo siguiente:** \n 1. **Notificar** del evento a tu supervisor/QVS/Q&FS Manager. \n 2. **Investigar y delimitar el área:** Identifica el origen y segrega el área de tránsito para prevenir la dispersión o transferencia del químico mediante personas, patines, materiales. \n 3. **Limpiar** la zona afectada utilizando materiales y equipo adecuados y respetando el código de colores establecido para los utensilios de limpieza. \n 4. **Lanzar** NCMGT \n ------------------------------- \n **REFERENCIAS:** **FORM-37750** Análisis del Proceso Skwinkles L1 Rev 09 | **FORM-37760** Análisis de Proceso Hubba Bubba Rev 09 | **FORM-37757** Análisis de Riesgo Gusano Rev 09 | **FORM-37753** Análisis de Proceso Skwinkles L3 Rev 10 | **FORM-37754** Análisis de Proceso Muecas 8 y 9 Rev 11 | **FORM-37755** Análisis de Proceso Panzón Rev 08 | **FORM-37761** Análisis de Proceso Pellet Rev 09 | **FORM-37759** Análisis de Proceso Polvos Rev 09 | **FORM-37751** Análisis de Proceso Skwinkles L2 Rev 07 | **FORM-55791** Análisis de Procesos Skwinkles Premezclas Rev 04 | HACCP-based Food Safety Management Programme Standard",
+    final: true
+  },
   //====================================================
   //                PREGUNTAS QUIMICO MTM
   //====================================================
@@ -1008,7 +1052,29 @@ const chatFlow = {
   //====================================================
   //             PREGUNTAS INCIDENTES Q&FS SCA
   //====================================================
-
+  SCAQFSIncidentes1:{
+    id: "",
+    question: "¿Qué tipo de desviación de calidad detectaste?",
+    options: [
+      {
+        label: "Error en mezcla de producto/ ingredientes equivocados / Parámetro crítico fuera de límite (ej. Temperatura, peso)",
+        next: "RespuestaSCAQFSIncidentes1"
+      },
+      {
+        label: "Desviación Sensorial",
+        next: "RespuestaSCAQFSIncidentes2"
+      }
+    ]
+  },
+  RespuestaSCAQFSIncidentes1: {
+    response: "**¡Detener inmediatamente el proceso!** \n 1. **Notificar y escalar** al VSL/Supervisor y Calidad/Q&FS; invoucrar Mantenimiento si aplica. \n 2. **Detener, identificar y segregar** producto, WIP, mezcla/pasta y reproceso potencialmente afectados desde el **Last Good Check**. \n 3. **Realizar la trazabilidad** para determinar producto, lotes, cantidades, ingredientes/pastas utilizadas, horario, punto de uso, transferencias, consumos, WIP y reproceso involucrado. \n 4. **Evaluar el riesgo** del ingrediente/pasta incorrecta contra la formulación aprobada, incluyendo **alérgenos, inocuidad, composición/calidad y reproceso.** \n 5. **Mantener el producto bajo control y sin liberación** hasta contar con evaluación y disposición. \n 6. **Documentar** la desviación, alcance, investigación , cantidades y acciones tomadas. \n 7. **Detonar NCMGT y/o PRIMP según aplique** de acuerdo con la evaluación de incidente. \n 8. **Definir y ejecutar la disposición** del producto afectado. \n 9. **Corregir y verificar** la condición que originó el error. \n 10. **Reiniciar únicamente con autorización de Calidad/Q&FS** una vez confirmado que el proceso está nuevamente bajo control. \n ---------------------------- \n **REFERENCIAS:** **FORM-37750** Análisis del Proceso Skwinkles L1 Rev 09 | **FORM-37760** Análisis de Proceso Hubba Bubba Rev 09 | **FORM-37757** Análisis de Riesgo Gusano Rev 09 | **FORM-37753** Análisis de Proceso Skwinkles L3 Rev 10 | **FORM-37754** Análisis de Proceso Muecas 8 y 9 Rev 11 | **FORM-37755** Análisis de Proceso Panzón Rev 08 | **FORM-37761** Análisis de Proceso Pellet Rev 09 | **FORM-37759** Análisis de Proceso Polvos Rev 09 | **FORM-37751** Análisis de Proceso Skwinkles L2 Rev 07 | **FORM-55791** Análisis de Procesos Skwinkles Premezclas Rev 04 | HACCP-based Food Safety Management Programme Standard",
+    image: "paro-linea.webp",
+    final: true
+  },
+  RespuestaSCAQFSIncidentes2: {
+    response: "1. **Detener** el proceso si se excedió un límite crítico o la desviación continúa generando producto no conforme. \n 2. **Notificar y escalar** a Supervisor/VSL y Calidad/Q&FS; involucrar Mantenimiento si aplica. \n 3. **Identificar y segregar** el producto desde el **Last Good Check (último registro conforme)**. \n 4. **Confirmar** si se excedió un límite de acción, límite crítico de PCC/PPRO o una especificación exclusivamente de calidad. \n 5. **Evaluar el alcance** revisando registros del proceso, valor detectado, tiempo de desviación, lotes y cantidades involucradas. \n 6. **Corregir la desviación y su causa** para regresar el parámetro a condición conforme. \n 7. **Verificar** que el parámetro esté nuevamente dentro de límite/especificación. \n 8. **Mantener el producto bajo control** hasta contar con evaluación y disposición de Calidad/Q&FS. \n 9. **Documentar** la desviación, LGC, producto afectado, corrección, investigación y resultado de la verificación.  \n 10. **Detonar NCMGT y/o PRIMP según aplique** a la clasificación del evento. \n 11. **Definir la disposición** del producto afectado. \n 12. **Reiniciar únicamente después de confirmar que el proceso está nuevamente bajo control y recibir la autorización correspondiente.**",
+    final: true
+  },
   //====================================================
   //             PREGUNTAS INCIDENTES Q&FS MTM
   //====================================================
